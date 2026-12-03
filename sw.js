@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stock-digger-cloudflare-v2';
+const CACHE_NAME = 'stock-digger-cloudflare-v3';
 const URLS_TO_PRECACHE = [
   '/',
   '/index.html',

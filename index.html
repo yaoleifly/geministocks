@@ -2,6 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>/* monk 白天/黑夜 统一写法 v1：见 monk-universe/ui/theme-init.js */(function () {
+  var d = document.documentElement, mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+  var LIGHT = '#FAF8F4', DARK = '#07080B';
+  function saved() { try { var t = localStorage.getItem('theme') || localStorage.getItem('mk-theme'); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; } }
+  function meta() { var ms = document.querySelectorAll('meta[name="theme-color"]'), c = d.classList.contains('dark') ? DARK : LIGHT; for (var i = 0; i < ms.length; i++) { ms[i].setAttribute('content', c); ms[i].removeAttribute('media'); } }
+  function apply(k) { d.classList.toggle('dark', k === 'dark'); if (d.getAttribute('data-theme') !== k) d.setAttribute('data-theme', k); meta(); }
+  function set(k, remember) {
+    apply(k);
+    if (remember) { try { localStorage.setItem('theme', k); localStorage.removeItem('mk-theme'); } catch (e) {} }
+    try { window.dispatchEvent(new CustomEvent('monk-theme', { detail: { dark: k === 'dark' } })); } catch (e) {}
+  }
+  apply(saved() || (mq && mq.matches ? 'light' : 'dark'));
+  window.monkTheme = {
+    isDark: function () { return d.classList.contains('dark'); },
+    set: function (dark, remember) { set(dark ? 'dark' : 'light', remember !== false); },
+    toggle: function () { set(d.classList.contains('dark') ? 'light' : 'dark', true); }
+  };
+  if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (!saved()) set(e.matches ? 'light' : 'dark', false); });
+  // 兼容旧代码：直接改 data-theme 的（monk-ui 老按钮）→ 同步 html.dark 并存 'theme'；直接改 html.dark 的（首页老按钮，自己存了 'theme'）→ 同步镜像和顶栏颜色
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) {
+      var dark = d.classList.contains('dark'), k = d.getAttribute('data-theme');
+      if (ms[i].attributeName === 'data-theme') { if ((k === 'dark' || k === 'light') && (k === 'dark') !== dark) set(k, true); }
+      else if (k !== (dark ? 'dark' : 'light')) { d.setAttribute('data-theme', dark ? 'dark' : 'light'); meta(); try { window.dispatchEvent(new CustomEvent('monk-theme', { detail: { dark: dark } })); } catch (e) {} }
+    }
+  }).observe(d, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-theme-toggle]'); if (b) { e.preventDefault(); window.monkTheme.toggle(); } });
+  document.addEventListener('DOMContentLoaded', meta);
+})();</script>
+    <meta name="color-scheme" content="light dark" />
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4YQ22TCFYT"></script>
@@ -55,10 +85,13 @@
     
     <!-- PWA Support -->
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#FAFAF9" />
+    <meta name="theme-color" content="#07080B" />
     <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
     <!-- monk 宇宙统一切换菜单（星图集中下发） -->
     <script src="https://universe.monk.party/switcher.js" data-site="digger" defer></script>
+    <!-- Monk 动效层（来自 monk-universe/ui，规范见那边 README 第 7 节） -->
+    <link rel="stylesheet" href="/ui/monk-motion.css" />
+    <script src="/ui/monk-motion.js" data-mm="auto" defer></script>
 
     <style>
       :focus-visible {
