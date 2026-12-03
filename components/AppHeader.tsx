@@ -43,6 +43,11 @@ const AppHeader: React.FC<AppHeaderProps> = ({ apiConfigured, onOpenUserGuide, o
           <div className="flex items-center gap-x-2 sm:gap-x-6">
             <span className="hidden xl:block text-xs text-stone-500">{locale === 'zh' ? (apiConfigured ? '模型已配置' : '未配置模型') : (apiConfigured ? 'Model ready' : 'No model configured')}</span>
             <a data-monk-switcher href="https://universe.monk.party/" className="hidden sm:flex lg:hidden min-h-11 min-w-11 items-center justify-center rounded-lg border border-stone-300 bg-white hover:bg-stone-100" aria-label={locale === 'zh' ? 'monk 宇宙：切换到其他服务' : 'monk universe: switch to another service'}><OrbitIcon className="w-5 h-5" /></a>
+            {/* 白天 / 黑夜：点击由 index.html 里的统一脚本处理（data-theme-toggle） */}
+            <button type="button" data-theme-toggle className="mk-theme flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-stone-300 bg-white hover:bg-stone-100" aria-label={locale === 'zh' ? '切换白天 / 黑夜' : 'Toggle light / dark'} title={locale === 'zh' ? '切换白天 / 黑夜' : 'Toggle light / dark'}>
+              <svg className="t-sun w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <svg className="t-moon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M20.4 15.4A9 9 0 0 1 8.6 3.6 9 9 0 1 0 20.4 15.4Z"/></svg>
+            </button>
             {/* API Settings button */}
             <button
               onClick={onOpenApiSettings}

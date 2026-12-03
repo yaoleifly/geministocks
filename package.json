@@ -12,7 +12,7 @@
   "author": "僧僧 <codes@z.org>",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/postbuild-dark.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",

@@ -1,0 +1,6 @@
+/* 黑夜模式的手工修正（自动推出的配色补不到的地方）。2026-12-04 */
+html.dark body { background: #07080B; }
+.mk-theme .t-moon { display: none; }
+html:not(.dark) .mk-theme .t-sun { display: none; }
+html:not(.dark) .mk-theme .t-moon { display: block; }
+html.dark ::placeholder { color: #64748B; opacity: 1; }
