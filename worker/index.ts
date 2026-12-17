@@ -104,10 +104,8 @@ async function analyze(request: Request, env: Env): Promise<Response> {
 }
 async function handleRequest(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url)
-    if (url.hostname === "www.mastersgo.cc") {
-      url.hostname = "mastersgo.cc"
-      url.protocol = "https:"
-      return Response.redirect(url.toString(), 308)
+    if (url.hostname === "mastersgo.cc" || url.hostname === "www.mastersgo.cc") {
+      return Response.redirect("https://monk.party/invest/", 301)
     }
     try {
       if (url.pathname === '/api/jev/evaluate') {

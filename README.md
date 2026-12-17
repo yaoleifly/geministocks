@@ -4,6 +4,7 @@
 
 AI-powered investment research tool. Turn any financial news or topic into a structured, multi-dimensional analysis report — using **your own AI model**.
 
+[![Live Demo](https://img.shields.io/badge/Live-monk.party/invest-ff6b35)](https://monk.party/invest/)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyaoleifly%2Fgeministocks)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
