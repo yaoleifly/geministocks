@@ -7,6 +7,6 @@ it('validates stock context and does not accept an arbitrary return origin', () 
  for (const ticker of [undefined, null, 123, {}, []]) expect(parseStockContext(JSON.stringify({...context,ticker}))).toBeNull();
  expect(parseStockContext(JSON.stringify({...context,ticker:'<script>'}))).toBeNull();
  expect(parseStockContext(JSON.stringify({...context,question:'x'.repeat(2001)}))).toBeNull();
- expect(stockReturnUrl({...context,preview:false},123)).toContain('https://stocks.mastersgo.cc/#research=');
+ expect(stockReturnUrl({...context,preview:false},123)).toContain('https://monk.party/invest/pool/#research=');
  expect(stockDraft(context)).toContain('订单 & 风险');
 });
