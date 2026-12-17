@@ -71,7 +71,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({ apiConfigured, onOpenUserGuide, o
                 <button onClick={() => { setMenuOpen(false); onOpenUserGuide(); }} className="w-full min-h-11 rounded-lg px-3 text-left text-sm hover:bg-stone-50">{t('header.userGuide')}</button>
                 <div className="py-2 sm:hidden"><LanguageSwitcher /></div>
                 <a data-monk-switcher href="https://universe.monk.party/" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center gap-2 px-3 text-sm hover:bg-stone-50 rounded-lg lg:hidden"><OrbitIcon className="w-4 h-4" />{locale === 'zh' ? 'monk 宇宙' : 'monk universe'}</a>
-                <a href="https://stocks.mastersgo.cc" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-sm hover:bg-stone-50 rounded-lg">{locale === 'zh' ? '行业图谱 ↗' : 'Industry map ↗'}</a>
+                <a href="https://monk.party/invest/pool/" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-sm hover:bg-stone-50 rounded-lg">{locale === 'zh' ? '行业图谱 ↗' : 'Industry map ↗'}</a>
                 <a href="https://h5.fotechwealth.com/pages/startAccount.html?channel=030003&aeCode=B2&invitationCode=997NQD&langType=zhCn" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-3 text-sm hover:bg-stone-50 rounded-lg">{locale === 'zh' ? '开户 ↗' : 'Open account ↗'}</a>
               </div>}
             </div>

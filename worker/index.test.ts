@@ -2,14 +2,16 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import worker, { isPublicTarget } from './index'
 
 const assets = { fetch: vi.fn(async () => new Response('shell')) }
-const request = (path: string, init: RequestInit = {}) => new Request(`https://mastersgo.cc${path}`, init)
+const request = (path: string, init: RequestInit = {}) => new Request(`https://digger.example.dev${path}`, init)
 afterEach(() => { vi.unstubAllGlobals(); vi.clearAllMocks() })
 
 describe('Cloudflare routing and proxy', () => {
-  it('redirects www to the canonical HTTPS host with path and query preserved', async () => {
-    const response = await worker.fetch(new Request('https://www.mastersgo.cc/topic?q=test'), { ASSETS: assets })
-    expect(response.status).toBe(308)
-    expect(response.headers.get('Location')).toBe('https://mastersgo.cc/topic?q=test')
+  it('permanently redirects legacy mastersgo.cc and www.mastersgo.cc hosts to monk.party/invest/', async () => {
+    for (const raw of ['https://mastersgo.cc/', 'https://mastersgo.cc/topic?q=test', 'https://www.mastersgo.cc/topic?q=test']) {
+      const response = await worker.fetch(new Request(raw), { ASSETS: assets })
+      expect(response.status).toBe(301)
+      expect(response.headers.get('Location')).toBe('https://monk.party/invest/')
+    }
     expect(assets.fetch).not.toHaveBeenCalled()
   })
   it('rejects IP literals, private names, credentials and non-HTTPS URLs', () => {
@@ -29,7 +31,7 @@ describe('Cloudflare routing and proxy', () => {
     const fetchMock = vi.fn(async () => new Response(stream, { headers: { 'Content-Type': 'text/event-stream', 'Set-Cookie': 'bad=1' } }))
     vi.stubGlobal('fetch', fetchMock)
     const response = await worker.fetch(request('/api/cors-proxy?target=https%3A%2F%2Fapi.openai.com%2Fv1%2Fchat%2Fcompletions', {
-      method: 'POST', body: '{}', headers: { Origin: 'https://mastersgo.cc', Authorization: 'Bearer user-key', Cookie: 'session=private', 'CF-Connecting-IP': '203.0.113.7', 'Content-Type': 'application/json' },
+      method: 'POST', body: '{}', headers: { Origin: 'https://digger.example.dev', Authorization: 'Bearer user-key', Cookie: 'session=private', 'CF-Connecting-IP': '203.0.113.7', 'Content-Type': 'application/json' },
     }), { ASSETS: assets })
     expect(response.status).toBe(200)
     expect(response.headers.get('Cache-Control')).toBe('no-store')
@@ -47,12 +49,12 @@ describe('Cloudflare routing and proxy', () => {
   })
   it.each([['/exa-api/search?q=x', 'https://api.exa.ai/search?q=x'], ['/anysearch-api/v1/search', 'https://api.anysearch.com/v1/search'], ['/ollama-api/v1/models', 'https://ollama.com/v1/models'], ['/exa-api//other.cc/x', 'https://api.exa.ai//other.cc/x']])('routes %s to the fixed provider', async (path, target) => {
     const fetchMock = vi.fn(async (_input: URL | string, _init?: RequestInit) => new Response('{}')); vi.stubGlobal('fetch', fetchMock)
-    await worker.fetch(request(path, { headers: { Referer: 'https://mastersgo.cc/' } }), { ASSETS: assets })
+    await worker.fetch(request(path, { headers: { Referer: 'https://digger.example.dev/' } }), { ASSETS: assets })
     expect(String(fetchMock.mock.calls[0][0])).toBe(target)
   })
   it('blocks upstream redirects', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(null, { status: 302, headers: { Location: 'https://127.0.0.1/' } })))
-    expect((await worker.fetch(request('/exa-api/search', { headers: { Origin: 'https://mastersgo.cc' } }), { ASSETS: assets })).status).toBe(502)
+    expect((await worker.fetch(request('/exa-api/search', { headers: { Origin: 'https://digger.example.dev' } }), { ASSETS: assets })).status).toBe(502)
   })
   it('does not return the SPA for unknown API endpoints', async () => {
     expect((await worker.fetch(request('/api/missing'), { ASSETS: assets })).status).toBe(404)
@@ -68,14 +70,14 @@ describe('Cloudflare routing and proxy', () => {
   it('keeps existing statistics keys and increments in Upstash', async () => {
     const fetchMock = vi.fn(async (input: string) => Response.json({ result: input.includes('globalPageViews') ? 42 : 7 }))
     vi.stubGlobal('fetch', fetchMock)
-    const response = await worker.fetch(request('/api/stats', { method: 'POST', headers: { Origin: 'https://mastersgo.cc' }, body: JSON.stringify({ type: 'pageView' }) }), { ASSETS: assets, KV_REST_API_URL: 'https://stats.upstash.io', KV_REST_API_TOKEN: 'test-secret' })
+    const response = await worker.fetch(request('/api/stats', { method: 'POST', headers: { Origin: 'https://digger.example.dev' }, body: JSON.stringify({ type: 'pageView' }) }), { ASSETS: assets, KV_REST_API_URL: 'https://stats.upstash.io', KV_REST_API_TOKEN: 'test-secret' })
     expect(await response.json()).toEqual({ pageViews: 42, analysisCount: 7 })
     expect(fetchMock.mock.calls.map(([url]) => url)).toContain('https://stats.upstash.io/incr/globalPageViews')
   })
 })
 
 describe('Jev BYOK endpoint', () => {
-  const headers = { Origin: 'https://mastersgo.cc', Authorization: 'Bearer user-test-key', 'Content-Type': 'application/json', Cookie: 'private-cookie' };
+  const headers = { Origin: 'https://digger.example.dev', Authorization: 'Bearer user-test-key', 'Content-Type': 'application/json', Cookie: 'private-cookie' };
   const body = JSON.stringify({ model: 'jev-latest', state: { text: 'News' }, questions: { event: { type: 'choice', criteria: { a: 'A' }, instructions: 'Classify' } } });
   it('requires same origin, POST and a user key without invoking a shared credential', async () => {
     const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
