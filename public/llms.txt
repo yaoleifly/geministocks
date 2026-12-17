@@ -11,7 +11,7 @@ User-Agent: *
 本站是一个**工具型应用**，而非静态内容来源。用户自带模型（BYOM）：所有 API 配置仅保存在用户浏览器本地。
 
 - **主要语言**: 简体中文 (Simplified Chinese)，支持英文
-- **主页**: https://mastersgo.cc/
+- **主页**: https://monk.party/invest/
 
 ## 核心功能
 
@@ -40,7 +40,7 @@ User-Agent: *
 ## 其他重要页面
 
 - **使用说明**: 主页头部的"使用说明"按钮 - 详细介绍各功能的使用方法。
-- **关于页面**: [https://mastersgo.cc/#/about](https://mastersgo.cc/#/about) - 本工具的宗旨与理念。
+- **关于页面**: [https://monk.party/invest/#/about](https://monk.party/invest/#/about) - 本工具的宗旨与理念。
 
 ## 联系方式
 

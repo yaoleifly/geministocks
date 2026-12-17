@@ -1,5 +1,5 @@
 export interface StockContext { ticker: string; company: string; theme: string; question: string; preview: boolean }
-export const STOCKS_ORIGIN = 'https://stocks.mastersgo.cc';
+export const STOCKS_ORIGIN = 'https://monk.party/invest/pool';
 export const STOCKS_PREVIEW = 'https://stocks-design-preview.mastergo.workers.dev';
 export function parseStockContext(raw: string | null): StockContext | null {
   try {
